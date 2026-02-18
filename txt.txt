@@ -1,0 +1,8 @@
+Neo4j + GNN (PyTorch Geometric) to detect wash trading, rug pulls, and mule accounts in real time, with Kafka ingestion and Telegram/Slack alerts.
+Why Miami: Miami is one of the strongest crypto-fintech hubs in the United States. It is attractive to institutional trading firms, local fintech ecosystems, and exchange operations that need low-latency risk intelligence.
+Portfolio KPI statement: "Detected 96% of suspicious patterns on a synthetic dataset with 500k wallets."
+
+Advanced framing:
+- Graph + temporal behavior fusion for stronger precision under adversarial patterns.
+- Neo4j evidence paths for explainable risk decisions (compliance-friendly).
+- Continuous retraining workflow for concept drift and token lifecycle shifts.

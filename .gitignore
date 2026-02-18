@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/
+data_smoke/
+models/
+neo4j_data/
+neo4j_logs/
+.pytest_cache/

@@ -1,0 +1,33 @@
+name: Model Smoke
+
+on:
+  workflow_dispatch:
+
+jobs:
+  model-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install full dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check model stack imports
+        run: python -m app.main doctor --check-model-stack
+
+      - name: Generate tiny dataset
+        run: python -m app.main generate --wallets 400 --transactions 3000 --output data_smoke
+
+      - name: Train one-epoch smoke model
+        run: python -m app.main train --data-dir data_smoke --epochs 1 --checkpoint models/smoke.pt
